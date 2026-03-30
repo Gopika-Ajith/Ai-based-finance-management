@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart Finance Tracker</title>
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            background: #f5f5f5;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 5px;
+        }
+
+        .card {
+            background: white;
+            margin: 10px auto;
+            padding: 10px;
+            width: 300px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>💰 Finance Tracker</h1>
+
+<input id="title" placeholder="Title">
+<input id="amount" type="number" placeholder="Amount">
+<input id="category" placeholder="Category">
+
+<br>
+
+<button onclick="addExpense()">Add Expense</button>
+
+<h2>Expenses</h2>
+<div id="list"></div>
+
+<script>
+
+const API = "http://127.0.0.1:8000/expenses/";
+
+function loadExpenses() {
+    fetch(API)
+    .then(res => res.json())
+    .then(data => {
+        const list = document.getElementById("list");
+        list.innerHTML = "";
+
+        data.forEach(item => {
+            list.innerHTML += `
+                <div class="card">
+                    <b>${item.title}</b><br>
+                    ₹${item.amount}<br>
+                    ${item.category}
+                </div>
+            `;
+        });
+    });
+}
+
+function addExpense() {
+    const title = document.getElementById("title").value;
+    const amount = document.getElementById("amount").value;
+    const category = document.getElementById("category").value;
+
+    fetch(API, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            title: title,
+            amount: amount,
+            category: category
+        })
+    })
+    .then(() => {
+        loadExpenses();
+    });
+}
+
+loadExpenses();
+
+</script>
+
+</body>
+</html>

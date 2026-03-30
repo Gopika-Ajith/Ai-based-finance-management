@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Transactions</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        body.light {
+            background: #f4f6f9;
+            color: black;
+        }
+
+        body.dark {
+            background: #121212;
+            color: white;
+        }
+
+        h1 {
+            margin-top: 20px;
+        }
+
+        .box {
+            padding: 20px;
+            border-radius: 12px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        body.light .box {
+            background: white;
+        }
+
+        body.dark .box {
+            background: #1e1e1e;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            margin: 8px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        body.dark input {
+            background: #333;
+            color: white;
+            border: 1px solid #555;
+        }
+
+        button {
+            padding: 10px 15px;
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        table {
+            width: 80%;
+            margin: 30px auto;
+            border-collapse: collapse;
+        }
+
+        body.light table {
+            background: white;
+        }
+
+        body.dark table {
+            background: #1e1e1e;
+            color: white;
+        }
+
+        th, td {
+            padding: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #007bff;
+            color: white;
+        }
+
+        body.dark th {
+            background: #333;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+        }
+
+        body.light a {
+            background: #007bff;
+            color: white;
+        }
+
+        body.dark a {
+            background: #444;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>💳 Transactions</h1>
+
+<div class="box">
+    <form method="POST">
+        {% csrf_token %}
+        <input name="title" placeholder="Title" required>
+        <input name="amount" type="number" placeholder="Amount" required>
+        <input name="category" placeholder="Category" required>
+        <button type="submit">➕ Add Expense</button>
+    </form>
+</div>
+
+<h2>📜 Transaction History</h2>
+
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Amount</th>
+        <th>Category</th>
+        <th>Action</th>
+    </tr>
+
+    {% for e in expenses %}
+    <tr>
+        <td>{{ e.title }}</td>
+        <td>₹{{ e.amount }}</td>
+        <td>{{ e.category }}</td>
+        <td>
+            <a href="/delete/{{ e.id }}/"
+               class="delete-btn"
+               onclick="return confirm('Are you sure you want to delete?')">
+               ❌ Delete
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="/dashboard/">⬅ Back to Dashboard</a>
+
+<script>
+function applyTheme() {
+    const theme = localStorage.getItem("theme") || "light";
+    document.body.classList.remove("light", "dark");
+    document.body.classList.add(theme);
+}
+applyTheme();
+</script>
+
+</body>
+</html>
